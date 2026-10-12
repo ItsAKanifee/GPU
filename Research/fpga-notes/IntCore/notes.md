@@ -109,3 +109,5 @@ This document is a place where I right down my progress and ideas as I proceed w
 - *7/13/26:* I finsihed the base model for the 'int_lane' based on my plan, and it seems to work as I wanted it to. It can do basic operations within 1 clock cycle
   - Need to do some more testing and more complicated operations, but for the most part the basic structure works for now
   - Will start designing the block
+
+- *10/10/26:* One thing I realized I need is for the ALUs to have flags depending on the operations, so I am going to add those. Furthermore, I am thinking about having an external ALU to control path branching and jumping b/c I have no idea how to make that work
