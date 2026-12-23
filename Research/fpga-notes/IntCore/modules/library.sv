@@ -25,13 +25,12 @@ module alu#(parameter WIDTH = 32) (
             4'd9: result = a >> b;  // SRA
 
             // Comparisons
-            4'd10: result = a == b;  // EQ
-            4'd11: result = a != b;  // NE
-            4'd12: result = a < b;   // LT
-            4'd12: result = a < b;   // LT
-            4'd13: result = a <= b;  // LE
-            4'd14: result = a > b;   // GT
-            4'd15: result = a >= b;  // GE
+            4'd10: result[0] = a == b;  // EQ
+            4'd11: result[0] = a != b;  // NE
+            4'd12: result[0] = a < b;   // LT
+            4'd13: result[0] = a <= b;  // LE
+            4'd14: result[0] = a > b;   // GT
+            4'd15: result[0] = a >= b;  // GE
             default: result = '0;
         endcase
 

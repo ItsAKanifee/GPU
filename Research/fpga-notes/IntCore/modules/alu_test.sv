@@ -1,4 +1,4 @@
-module alu_testbench();
+module alu_tb();
 
     logic [31:0] a, b, result;
     logic [3:0] opcode;
@@ -13,7 +13,7 @@ module alu_testbench();
         opcode = 0;
 
         for(i = '0; i < 5'd16; i++) begin
-            #5 opcode = i[4:0];
+            #5 opcode = i[3:0];
         end
     end
 endmodule
