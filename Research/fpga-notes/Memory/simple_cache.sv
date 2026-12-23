@@ -1,5 +1,7 @@
 module simple_cache (
-    ports
+    input logic [8:0] addr, data_wr,
+    input logic clk, rd, wr,
+    output logic [8:0] data_rd
 );
     
 endmodule
