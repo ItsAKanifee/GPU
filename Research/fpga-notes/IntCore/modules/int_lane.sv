@@ -12,8 +12,8 @@ module int_path#(parameter WIDTH = 32) ( // Basic datapath for one lane of GPU
     // out_A and out_B correspond to the read ports of the register
 
     // Selectors for A and B
-    Mux #(.WIDTH) A_mux(.I0(out_A), .I1(imm), .I2(LSR_rd), .I3(0), .sel(A_sel), .Iout(var_A));
-    Mux #(WIDTH) B_mux(.I0(out_B), .I1(imm), .I2(LSR_rd), .I3(0), .sel(B_sel), .Iout(var_B));
+    Mux #(.WIDTH) A_mux(.I0(out_A), .I1(WIDTH'(imm)), .I2(LSR_rd), .I3('0), .sel(A_sel), .Iout(var_A));
+    Mux #(WIDTH) B_mux(.I0(out_B), .I1(WIDTH'(imm)), .I2(LSR_rd), .I3('0), .sel(B_sel), .Iout(var_B));
 
     // ALU to pass through variable A and B, to get variable C
     alu #(.WIDTH) dut(.a(var_A), .b(var_B), .opcode, .result(var_C));
