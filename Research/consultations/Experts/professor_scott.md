@@ -16,7 +16,7 @@ Doable if you go in with full RTL and debuggability before going into 725
 
 Keep UART simple
 
-Might find value dessigning bare minimum of SMs
+Might find value designing bare minimum of SMs
 
 Morgan Synthesis Lectures
 
