@@ -1,7 +1,7 @@
 module int_path#(parameter WIDTH = 32) ( // Basic datapath for one lane of GPU
     input logic [WIDTH-1:0] LSU_rd,
     input logic [WIDTH-1:0] imm,
-    input logic [3:0] opcode,
+    input logic [4:0] opcode,
     input logic [2:0] A_idx, B_idx, dst_idx,
     input logic [1:0] A_sel, B_sel,
     input logic clk, rst, wr_en,

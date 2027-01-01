@@ -1,0 +1,81 @@
+
+Multiply LSU values by 2
+lane 0: LSU_rd=1 result=2 active=1
+lane 1: LSU_rd=3 result=6 active=1
+lane 2: LSU_rd=5 result=10 active=1
+lane 3: LSU_rd=5 result=10 active=1
+lane 4: LSU_rd=5 result=10 active=1
+lane 5: LSU_rd=8 result=16 active=1
+lane 6: LSU_rd=2 result=4 active=1
+lane 7: LSU_rd=8 result=16 active=1
+
+Add 3
+lane 0: LSU_rd=1 result=5 active=1
+lane 1: LSU_rd=3 result=9 active=1
+lane 2: LSU_rd=5 result=13 active=1
+lane 3: LSU_rd=5 result=13 active=1
+lane 4: LSU_rd=5 result=13 active=1
+lane 5: LSU_rd=8 result=19 active=1
+lane 6: LSU_rd=2 result=7 active=1
+lane 7: LSU_rd=8 result=19 active=1
+
+Evaluate MASK_LT (< 10); mask applies to the next instruction
+lane 0: LSU_rd=1 result=1 active=1
+lane 1: LSU_rd=3 result=1 active=1
+lane 2: LSU_rd=5 result=0 active=1
+lane 3: LSU_rd=5 result=0 active=1
+lane 4: LSU_rd=5 result=0 active=1
+lane 5: LSU_rd=8 result=0 active=1
+lane 6: LSU_rd=2 result=1 active=1
+lane 7: LSU_rd=8 result=0 active=1
+
+Multiply matching lanes by 5
+lane 0: LSU_rd=1 result=25 active=1
+lane 1: LSU_rd=3 result=45 active=1
+lane 2: LSU_rd=5 result=0 active=0
+lane 3: LSU_rd=5 result=0 active=0
+lane 4: LSU_rd=5 result=0 active=0
+lane 5: LSU_rd=8 result=0 active=0
+lane 6: LSU_rd=2 result=35 active=1
+lane 7: LSU_rd=8 result=0 active=0
+
+INV: select the other lanes for the next instruction
+lane 0: LSU_rd=1 result=0 active=1
+lane 1: LSU_rd=3 result=0 active=1
+lane 2: LSU_rd=5 result=0 active=0
+lane 3: LSU_rd=5 result=0 active=0
+lane 4: LSU_rd=5 result=0 active=0
+lane 5: LSU_rd=8 result=0 active=0
+lane 6: LSU_rd=2 result=0 active=1
+lane 7: LSU_rd=8 result=0 active=0
+
+Add 13 to the other lanes
+lane 0: LSU_rd=1 result=0 active=0
+lane 1: LSU_rd=3 result=0 active=0
+lane 2: LSU_rd=5 result=26 active=1
+lane 3: LSU_rd=5 result=26 active=1
+lane 4: LSU_rd=5 result=26 active=1
+lane 5: LSU_rd=8 result=32 active=1
+lane 6: LSU_rd=2 result=0 active=0
+lane 7: LSU_rd=8 result=32 active=1
+
+JOIN: restore the parent mask for the next instruction
+lane 0: LSU_rd=1 result=0 active=0
+lane 1: LSU_rd=3 result=0 active=0
+lane 2: LSU_rd=5 result=0 active=1
+lane 3: LSU_rd=5 result=0 active=1
+lane 4: LSU_rd=5 result=0 active=1
+lane 5: LSU_rd=8 result=0 active=1
+lane 6: LSU_rd=2 result=0 active=0
+lane 7: LSU_rd=8 result=0 active=1
+
+Final values
+lane 0: LSU_rd=1 result=25 active=1
+lane 1: LSU_rd=3 result=45 active=1
+lane 2: LSU_rd=5 result=26 active=1
+lane 3: LSU_rd=5 result=26 active=1
+lane 4: LSU_rd=5 result=26 active=1
+lane 5: LSU_rd=8 result=32 active=1
+lane 6: LSU_rd=2 result=35 active=1
+lane 7: LSU_rd=8 result=32 active=1
+- modules/tb/active_mask_demo_tb.sv:78: Verilog $finish

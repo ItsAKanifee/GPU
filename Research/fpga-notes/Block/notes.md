@@ -24,3 +24,12 @@ This document is a place where I right down my progress and ideas as I proceed w
   - Futhermore:
     - There is a module called txt_reader, and what this does is transform symmbols on a txt file to hexadecimal, allowing for experimentation of different programs without having to recode a testbench, meaning vcs only needs to be ran once
       - Slight caveat: This can only interpret hexadecimal code at the moment, so any code that someone would want to run, they'd have to translate into hexadecimal
+
+- **1/1/27:** A little bit late on the update but some things I wanted to note.
+  - I made a basic compiler that can interpret simple assembly code and run it through branches.
+  - I extended the opcode to 5 bits to support PC-relative branching and active-mask control:
+    - Opcodes 16-21 are PC-relative conditional branches. They test a condition and use lane 0's result to control the PC.
+    - Opcodes 22-27 are active-mask comparisons. They evaluate the condition per lane and restrict execution to the lanes that match, without changing the PC.
+    - `INV` (opcode 28) selects the lanes that did not match the current mask branch, but only within that branch's saved parent mask.
+    - `JOIN` (opcode 29) ends the current mask scope and restores its saved parent mask. At the outermost level this reactivates all lanes; inside a nested branch it restores only the enclosing mask.
+    - Nested mask scopes use a stack with a default depth of 4. Overflow or underflow sets the sticky `mask_fault` signal, which clears on reset.

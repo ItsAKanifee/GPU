@@ -3,6 +3,9 @@ module block_tb();
     logic [7:0][31:0] LSU_vec, result;
     logic [31:0] Instruction, imm;
     logic [31:0] i;
+    logic branch_taken;
+    logic signed [12:0] branch_offset;
+    logic mask_fault;
     logic clk, rst, ir_en;
 
     Block#(.WIDTH(32), .LANES(8)) dut(.*);
@@ -27,6 +30,7 @@ module block_tb();
         end
 
         @(posedge clk)
+        #1;
         $display($time,, "\nVec:");
         for(i = 0; i < 8; i++) begin
             $display("%d -> %d", LSU_vec[i], result[i]);
@@ -40,6 +44,7 @@ module block_tb();
 
         Instruction = 32'h00000001;
         @(posedge clk)
+        #1;
         $display($time,, "\nVec:");
         for(i = 0; i < 8; i++) begin
             $display("%d -> %d", LSU_vec[i], result[i]);
@@ -47,22 +52,25 @@ module block_tb();
         // Instruction: MUL IDX:0 A_sel:0 B_sel:0 wr_en: 0 imm: 3
         // Should result in 9
         //
-        Instruction = 32'h20000003;
+        Instruction = 32'h10000003;
         @(posedge clk)
+        #1;
         $display($time,, "\nVec:");
         for(i = 0; i < 8; i++) begin
             $display("%d -> %d", LSU_vec[i], result[i]);
 
         end
-        // Instruction: ADD IDX:0 A_sel:1 B_sel:1 wr_en: 0 imm: 0
-        // Should result in 1
-        Instruction = 32'h00050000;
+        // Instruction: ADD A_sel:2 B_sel:2 wr_en: 0 imm: 0
+        // Should add each lane's LSU input to itself
+        Instruction = 32'h00028000;
         @(posedge clk)
+        #1;
         $display($time,, "\nVec:");
         for(i = 0; i < 8; i++) begin
             $display("%d -> %d", LSU_vec[i], result[i]);
         end
         @(posedge clk)
+        #1;
         $display($time,, "\nVec:");
         for(i = 0; i < 8; i++) begin
             $display("%d -> %d", LSU_vec[i], result[i]);

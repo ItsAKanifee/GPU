@@ -44,22 +44,22 @@ endmodule
 module IR#(parameter WIDTH = 32) (
     input logic [WIDTH-1:0] Instruction,
     input logic clk, rst, ir_en,
-    output logic [3:0] opcode,
+    output logic [4:0] opcode,
     output logic [2:0] dst_idx, A_idx, B_idx,
     output logic [1:0] A_sel, B_sel,
     output logic wr_en,
-    output logic [WIDTH-19:0] imm
+    output logic [WIDTH-20:0] imm
 );
     logic [WIDTH-1:0] instr_data;
 
-    assign opcode = instr_data[WIDTH-1:WIDTH-4];
-    assign dst_idx = instr_data[WIDTH-5:WIDTH-7];
-    assign A_idx = instr_data[WIDTH-8:WIDTH-10];
-    assign B_idx = instr_data[WIDTH-11:WIDTH-13];
-    assign A_sel = instr_data[WIDTH-14:WIDTH-15];
-    assign B_sel = instr_data[WIDTH-16:WIDTH-17];
-    assign wr_en = instr_data[WIDTH-18];
-    assign imm = instr_data[WIDTH-19:0];
+    assign opcode = instr_data[WIDTH-1:WIDTH-5];
+    assign dst_idx = instr_data[WIDTH-6:WIDTH-8];
+    assign A_idx = instr_data[WIDTH-9:WIDTH-11];
+    assign B_idx = instr_data[WIDTH-12:WIDTH-14];
+    assign A_sel = instr_data[WIDTH-15:WIDTH-16];
+    assign B_sel = instr_data[WIDTH-17:WIDTH-18];
+    assign wr_en = instr_data[WIDTH-19];
+    assign imm = instr_data[WIDTH-20:0];
 
     always_ff@(posedge clk) begin
         if (rst) begin

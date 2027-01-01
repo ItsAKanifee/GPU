@@ -2,6 +2,7 @@ module device_core_tb();
     logic[31:0] instr_in, instr; // instruction cache line
     logic [7:0][31:0] LSR_vec;
     logic clk, rst, load; // load is to load cache
+    logic mask_fault;
     logic [7:0][31:0] result;
     logic [9:0] loc;
     logic [4:0] i;
@@ -17,7 +18,7 @@ module device_core_tb();
     end
 
     initial begin
-        $monitor("A_sel = %d, B_sel = %d, imm = %d", instr[18:17], instr[16:15], instr[13:0]);
+        $monitor("A_sel = %d, B_sel = %d, imm = %d", instr[17:16], instr[15:14], instr[12:0]);
         rst <= 1;
         LSR_vec <= '0;
         @(posedge clk)
